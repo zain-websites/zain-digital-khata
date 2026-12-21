@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Khata — Zain Websites</title>
+<meta name="description" content="Udhaar khata, counter billing, daily sales, expenses, stock, WhatsApp orders aur daily closing — ek hi premium system mein. By Zain Websites.">
+<style>
+:root{--ivory:#faf6ec;--paper:#fffdf7;--ink:#2b2118;--muted:#7a6a55;--gold:#b8862b;--gold2:#d9a94a;--goldsoft:#f3e5c3;--line:#e8dcc0;--green:#1e7d4f;--red:#b3372e;--shadow:0 10px 30px rgba(90,65,20,.12);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#fdf9ef,#f7eed6 55%,#fdf9ef);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#fffdf7,#f6ead0);border-bottom:2px solid var(--goldsoft);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.logo{display:flex;gap:14px;align-items:center}
+.logo .mark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;box-shadow:var(--shadow)}
+.logo h1{font-family:Georgia,serif;font-size:26px;letter-spacing:.3px}
+.logo p{color:var(--muted);font-size:13px}
+.headmeta{text-align:right;font-size:13px;color:var(--muted)}
+.headmeta b{color:var(--gold);font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 4px}
+nav button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;transition:.2s}
+nav button:hover{border-color:var(--gold2)}
+nav button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+main{padding:16px 20px 40px;max-width:1240px;margin:auto}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card .label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.card .value{font-family:Georgia,serif;font-size:28px;margin-top:6px}
+.card .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.card.gold{background:linear-gradient(135deg,#fdf3d8,#f7e7bd);border-color:var(--gold2)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin:14px 0}
+.panel h2{font-family:Georgia,serif;font-size:21px;margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:13px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.headmeta{display:none}}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
+.btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:var(--gold);border:1px solid var(--gold2);box-shadow:none}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #e5b6b2;box-shadow:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--goldsoft);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:10px 8px;border-bottom:1px solid #f0e6cf;vertical-align:top}
+tr:hover td{background:#fdf8ea}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--goldsoft);color:#7c5a14}
+.badge.red{background:#f9e0de;color:var(--red)}.badge.green{background:#dcf0e4;color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input{max-width:300px}
+.banner{background:linear-gradient(135deg,#fdf3d8,#f9ecc6);border:1px dashed var(--gold2);border-radius:var(--r);padding:14px 18px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.msgbox{background:#f4fbf2;border:1px solid #cfe8d2;border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin:10px 0}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks label{display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);background:#fdf8ea;border:1px solid var(--line);padding:7px 11px;border-radius:999px;cursor:pointer}
+.checks input{width:auto}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+footer b{color:var(--gold)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;transition:.3s;z-index:50;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.billitems td input{padding:8px}
+.totals{max-width:380px;margin-left:auto;font-size:15px}
+.totals .trow{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px dashed var(--line)}
+.totals .grand{font-family:Georgia,serif;font-size:23px;border-bottom:2px solid var(--gold);padding:10px 2px}
+#receipt{display:none}
+@media print{
+ body>*{display:none!important}
+ #receipt{display:block!important;width:80mm;margin:0 auto;font-family:"Courier New",monospace;font-size:13px;color:#000;padding:6px}
+ #receipt h3{text-align:center;font-size:17px}
+ #receipt .c{text-align:center}
+ #receipt table{font-size:13px}
+ #receipt td,#receipt th{border:none;padding:3px 2px}
+ #receipt .line{border-top:1px dashed #000;margin:7px 0}
+ #receipt .trow{display:flex;justify-content:space-between;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><div class="mark">₨</div><div><h1 id="shopTitle">Digital Khata</h1><p>Udhaar • Counter Billing • Sales • Stock — by <b>Zain Websites</b></p></div></div>
+ <div class="headmeta"><div id="todayLine"></div><div>Aaj ki sale: <b id="headSale">Rs 0</b></div></div>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<div id="receipt"></div>
+<div class="toast" id="toast"></div>
+<footer>Digital Khata System — <b>Zain Websites</b> • Premium websites with counter billing &amp; Digital Khata for shops and cafés<br>Data isi device/browser mein save hota hai. Haftay mein ek dafa Backup (Settings) zaroor lein.</footer>
+<script>
+"use strict";
+/* ===== Pure calculation logic (tested) ===== */
+function roundRs(n){return Math.round((Number(n)||0)*100)/100;}
+function billCalc(items,discountPct,taxPct,servicePct,paid){
+  var subtotal=roundRs(items.reduce(function(s,i){return s+(Number(i.qty)||0)*(Number(i.rate)||0);},0));
+  var discount=roundRs(subtotal*(Number(discountPct)||0)/100);
+  var taxable=roundRs(subtotal-discount);
+  var tax=roundRs(taxable*(Number(taxPct)||0)/100);
+  var service=roundRs(taxable*(Number(servicePct)||0)/100);
+  var total=roundRs(taxable+tax+service);
+  var paidN=roundRs(paid);
+  return {subtotal:subtotal,discount:discount,taxable:taxable,tax:tax,service:service,total:total,paid:paidN,change:roundRs(Math.max(0,paidN-total)),due:roundRs(Math.max(0,total-paidN))};
+}
+function customerBalance(entries,customerId){
+  return roundRs(entries.filter(function(e){return e.customerId===customerId;})
+    .reduce(function(s,e){return s+(Number(e.debit)||0)-(Number(e.credit)||0);},0));
+}
+function stockClosing(item){
+  return (Number(item.opening)||0)+(Number(item.purchase)||0)-(Number(item.sold)||0)-(Number(item.damaged)||0);
+}
+function stockValue(item){return roundRs(stockClosing(item)*(Number(item.cost)||0));}
+function isLowStock(item){return stockClosing(item)<=(Number(item.reorder)||0);}
+function daySummary(state,date){
+  var bills=state.bills.filter(function(b){return b.date===date;});
+  var manual=state.manualSales.filter(function(s){return s.date===date;});
+  var exps=state.expenses.filter(function(e){return e.date===date;});
+  var khata=state.khata.filter(function(e){return e.date===date;});
+  function sum(arr,f){return roundRs(arr.reduce(function(s,x){return s+f(x);},0));}
+  var billTotal=sum(bills,function(b){return b.total;});
+  var manualTotal=sum(manual,function(s){return s.amount;});
+  function payTotal(pay){
+    return roundRs(sum(bills.filter(function(b){return b.payment===pay;}),function(b){return b.total;})
+      +sum(manual.filter(function(s){return s.payment===pay;}),function(s){return s.amount;}));
+  }
+  var expenses=sum(exps,function(e){return e.amount;});
+  var cashExpenses=sum(exps.filter(function(e){return e.paidBy==="Cash";}),function(e){return e.amount;});
+  var khataGiven=sum(khata,function(e){return e.debit;});
+  var khataReceived=sum(khata,function(e){return e.credit;});
+  var cashSales=payTotal("Cash");
+  return {date:date,billCount:bills.length,sales:roundRs(billTotal+manualTotal),billSales:billTotal,manualSales:manualTotal,
+    cash:cashSales,card:payTotal("Card/Online"),udhaar:payTotal("Udhaar"),expenses:expenses,cashExpenses:cashExpenses,
+    khataGiven:khataGiven,khataReceived:khataReceived,
+    net:roundRs(billTotal+manualTotal-expenses),
+    expectedCash:roundRs(cashSales+khataReceived-cashExpenses)};
+}
+function waNumber(phone){
+  var d=String(phone||"").replace(/\D/g,"");
+  if(d.indexOf("0")===0)d="92"+d.slice(1);
+  return d;
+}
+</script>
+<script>
+/* ===== State ===== */
+var KEY="zainDigitalKhata.v1";
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function seed(){
+  var t=today();
+  var c1=uid(),c2=uid(),c3=uid();
+  return {demo:true,
+   settings:{shop:"Demo General Store",phone:"0300-0000000",address:"Main Bazaar",taxPct:5,servicePct:0},
+   customers:[{id:c1,name:"EXAMPLE: Ahmed Raza",phone:"0300-0000000",note:"Monthly ration"},
+              {id:c2,name:"EXAMPLE: Fatima Bibi",phone:"0300-0000000",note:""},
+              {id:c3,name:"EXAMPLE: Bilal Hussain",phone:"0300-0000000",note:"Chai hotel"}],
+   khata:[{id:uid(),date:t,customerId:c1,detail:"Grocery udhaar",debit:2350,credit:0},
+          {id:uid(),date:t,customerId:c1,detail:"Wapsi (cash)",debit:0,credit:1000},
+          {id:uid(),date:t,customerId:c2,detail:"Monthly ration",debit:1200,credit:0}],
+   bills:[],manualSales:[{id:uid(),date:t,item:"EXAMPLE: Counter sale (cash)",qty:1,rate:4500,amount:4500,payment:"Cash"}],
+   expenses:[{id:uid(),date:t,name:"EXAMPLE: Doodh 10 litre",category:"Raw Material",amount:2200,paidBy:"Cash"}],
+   stock:[{id:uid(),item:"EXAMPLE: Burger buns",unit:"pcs",opening:40,purchase:60,sold:72,damaged:0,reorder:20,cost:60},
+          {id:uid(),item:"EXAMPLE: Cooking Oil",unit:"litre",opening:15,purchase:0,sold:11,damaged:0,reorder:5,cost:520},
+          {id:uid(),item:"EXAMPLE: Chai patti",unit:"kg",opening:5,purchase:2,sold:3,damaged:0,reorder:2,cost:1400}],
+   orders:[{id:uid(),date:t,name:"EXAMPLE: WhatsApp Order — Ali",phone:"0300-0000000",detail:"2x Chicken Burger, 1x Cold Drink",amount:1020,status:"New",checks:{}}],
+   closings:[],billSeq:1};
+}
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||seed();}catch(e){state=seed();}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderHead();}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function rs(n){return "Rs "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function custName(id){var c=state.customers.find(function(x){return x.id===id;});return c?c.name:"—";}
+function totalOutstanding(){return roundRs(state.customers.reduce(function(s,c){return s+Math.max(0,customerBalance(state.khata,c.id));},0));}
+function renderHead(){
+  document.getElementById("shopTitle").textContent=state.settings.shop||"Digital Khata";
+  document.getElementById("todayLine").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  document.getElementById("headSale").textContent=rs(daySummary(state,today()).sales);
+}
+/* ===== Tabs ===== */
+var TABS=[["dashboard","Dashboard"],["billing","Counter Billing"],["khata","Udhaar Khata"],["sales","Daily Sales"],["expenses","Expenses"],["stock","Stock"],["whatsapp","WhatsApp Orders"],["reports","Closing & Reports"],["settings","Settings & Backup"]];
+var current="dashboard";
+var nav=document.getElementById("tabs");
+TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.tab=t[0];
+  b.onclick=function(){current=t[0];render();};nav.appendChild(b);});
+function render(){
+  Array.prototype.forEach.call(nav.children,function(b){b.classList.toggle("active",b.dataset.tab===current);});
+  renderHead();
+  var app=document.getElementById("app");
+  app.innerHTML='<div class="view active">'+VIEWS[current]()+'</div>';
+  if(AFTER[current])AFTER[current]();
+  window.scrollTo(0,0);
+}
+function demoBanner(){
+  if(!state.demo)return "";
+  return '<div class="banner"><span><b>Demo data chal raha hai</b> (EXAMPLE rows). Apna asal hisaab shuru karne se pehle demo saaf karein — Settings mein shop ka naam bhi apna likhein.</span>'
+   +'<button class="btn small" onclick="clearDemo()">Demo data saaf karein</button></div>';
+}
+function clearDemo(){
+  if(!confirm("Demo (EXAMPLE) data saaf kar dein? Aap ka apna dala hua data bhi is device se hat jayega."))return;
+  var keep=state.settings;state=seed();state.demo=false;state.customers=[];state.khata=[];state.manualSales=[];
+  state.expenses=[];state.stock=[];state.orders=[];state.settings=keep;save();render();toast("Demo saaf ho gaya. Ab apna hisaab shuru karein.");
+}
+function statCard(label,value,sub,gold){return '<div class="card'+(gold?" gold":"")+'"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="sub">'+sub+'</div></div>';}
+/* ===== Dashboard ===== */
+function vDashboard(){
+  var d=daySummary(state,today());
+  var low=state.stock.filter(isLowStock);
+  var due=state.customers.map(function(c){return{c:c,bal:customerBalance(state.khata,c.id)};})
+    .filter(function(x){return x.bal>0;}).sort(function(a,b){return b.bal-a.bal;}).slice(0,5);
+  var open=state.orders.filter(function(o){return o.status!=="Delivered"&&o.status!=="Cancelled";});
+  var h=demoBanner()+'<div class="cards">'
+   +statCard("Aaj ki Sale",rs(d.sales),d.billCount+" bill(s) + manual sale",true)
+   +statCard("Cash / Card / Udhaar",rs(d.cash), "Card/Online "+rs(d.card)+" • Udhaar "+rs(d.udhaar))
+   +statCard("Aaj ke Expenses",rs(d.expenses),"Net (sale − expense): "+rs(d.net))
+   +statCard("Total Udhaar Baqi",rs(totalOutstanding()),state.customers.length+" customers khata mein")
+   +statCard("Expected Cash (drawer)",rs(d.expectedCash),"Cash sale + khata wapsi − cash expense")
+   +statCard("Low Stock Items",low.length,low.length?low.map(function(i){return esc(i.item);}).join(", "):"Sab stock theek hai")
+   +'</div><div class="grid2"><div class="panel"><h2>Sab se zyada udhaar baqi</h2><p class="hint">Polite reminder WhatsApp par bhejne ke liye Khata tab kholein.</p>';
+  h+=due.length?'<table><tr><th>Customer</th><th class="num">Baqi</th></tr>'+due.map(function(x){
+    return '<tr><td>'+esc(x.c.name)+'</td><td class="num neg">'+rs(x.bal)+'</td></tr>';}).join("")+'</table>'
+    :'<div class="empty">Koi udhaar baqi nahi. MashaAllah!</div>';
+  h+='</div><div class="panel"><h2>WhatsApp orders (pending)</h2><p class="hint">Checklist aur ready messages WhatsApp tab mein hain.</p>';
+  h+=open.length?'<table><tr><th>Order</th><th>Status</th><th class="num">Amount</th></tr>'+open.map(function(o){
+    return '<tr><td>'+esc(o.name)+'<br><small>'+esc(o.detail)+'</small></td><td><span class="badge">'+esc(o.status)+'</span></td><td class="num">'+rs(o.amount)+'</td></tr>';}).join("")+'</table>'
+    :'<div class="empty">Koi pending order nahi.</div>';
+  h+='</div></div><div class="panel"><h2>Roz ka routine (10 minute)</h2><p class="hint">1) Counter par har sale ka bill banayein &nbsp;•&nbsp; 2) Udhaar dein to Khata mein likhein, wapsi bhi &nbsp;•&nbsp; 3) Kharcha usi waqt Expenses mein &nbsp;•&nbsp; 4) Raat ko Closing mein cash gin kar milayein &nbsp;•&nbsp; 5) Haftay mein ek Backup lein.</p></div>';
+  return h;
+}
+/* ===== Counter Billing ===== */
+var billItems=[{name:"",qty:1,rate:0}];
+function vBilling(){
+  var custOpts='<option value="">Walk-in customer</option>'+state.customers.map(function(c){
+    return '<option value="'+c.id+'">'+esc(c.name)+' (baqi '+rs(customerBalance(state.khata,c.id))+')</option>';}).join("");
+  var h='<div class="panel"><h2>Counter Billing</h2><p class="hint">Items likhein, discount/tax khud calculate hoga. Udhaar bill customer ke khata mein khud chala jayega. Bill 80mm thermal printer par print hota hai.</p>'
+   +'<table class="billitems"><tr><th>Item</th><th style="width:90px">Qty</th><th style="width:130px">Rate (Rs)</th><th class="num" style="width:130px">Amount</th><th style="width:44px"></th></tr>'
+   +billItems.map(function(it,i){
+     return '<tr><td><input value="'+esc(it.name)+'" placeholder="Item ka naam" oninput="billItems['+i+'].name=this.value"></td>'
+      +'<td><input type="number" min="0" step="any" value="'+it.qty+'" oninput="billItems['+i+'].qty=this.value;billTotals()"></td>'
+      +'<td><input type="number" min="0" step="any" value="'+it.rate+'" oninput="billItems['+i+'].rate=this.value;billTotals()"></td>'
+      +'<td class="num" id="amt'+i+'">'+rs(it.qty*it.rate)+'</td>'
+      +'<td><button class="btn small danger" onclick="billItems.splice('+i+',1);if(!billItems.length)billItems=[{name:\'\',qty:1,rate:0}];render()">✕</button></td></tr>';}).join("")
+   +'</table><p style="margin:12px 0"><button class="btn ghost small" onclick="billItems.push({name:\'\',qty:1,rate:0});render()">+ Item add karein</button></p>'
+   +'<form onsubmit="return saveBill(event)"><div class="row">'
+   +'<div><label>Customer (udhaar ke liye)</label><select id="bCust">'+custOpts+'</select></div>'
+   +'<div><label>Payment</label><select id="bPay"><option>Cash</option><option>Card/Online</option><option>Udhaar</option></select></div>'
+   +'<div><label>Discount %</label><input id="bDisc" type="number" min="0" max="100" step="any" value="0" oninput="billTotals()"></div>'
+   +'<div><label>Tax %</label><input id="bTax" type="number" min="0" step="any" value="'+state.settings.taxPct+'" oninput="billTotals()"></div>'
+   +'<div><label>Service %</label><input id="bSvc" type="number" min="0" step="any" value="'+state.settings.servicePct+'" oninput="billTotals()"></div>'
+   +'<div><label>Customer ne diye (Rs)</label><input id="bPaid" type="number" min="0" step="any" value="0" oninput="billTotals()"></div>'
+   +'</div><div class="totals" id="billTotalsBox"></div>'
+   +'<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Bill save karein</button>'
+   +'<button class="btn ghost" type="button" onclick="saveBill(event,true)">Save + Print bill</button></p></form></div>';
+  var todays=state.bills.filter(function(b){return b.date===today();}).slice().reverse();
+  h+='<div class="panel"><h2>Aaj ke bills ('+todays.length+')</h2><p class="hint">Dobara print karne ke liye Print dabayein.</p>';
+  h+=todays.length?'<table><tr><th>Bill #</th><th>Items</th><th>Payment</th><th class="num">Total</th><th></th></tr>'
+    +todays.map(function(b){return '<tr><td>#'+b.no+'</td><td>'+b.items.map(function(i){return esc(i.name)+" ×"+i.qty;}).join(", ")
+      +(b.customerId?'<br><small>'+esc(custName(b.customerId))+'</small>':"")+'</td><td><span class="badge">'+esc(b.payment)+'</span></td><td class="num"><b>'+rs(b.total)+'</b></td>'
+      +'<td><button class="btn small ghost" onclick="printBill(\''+b.id+'\')">Print</button></td></tr>';}).join("")+'</table>'
+    :'<div class="empty">Aaj abhi koi bill nahi bana.</div>';
+  return h+"</div>";
+}
+function billTotals(){
+  billItems.forEach(function(it,i){var el=document.getElementById("amt"+i);if(el)el.textContent=rs((Number(it.qty)||0)*(Number(it.rate)||0));});
+  var c=billCalc(billItems,document.getElementById("bDisc").value,document.getElementById("bTax").value,
+    document.getElementById("bSvc").value,document.getElementById("bPaid").value);
+  document.getElementById("billTotalsBox").innerHTML=
+    '<div class="trow"><span>Subtotal</span><span>'+rs(c.subtotal)+'</span></div>'
+   +'<div class="trow"><span>Discount</span><span>− '+rs(c.discount)+'</span></div>'
+   +'<div class="trow"><span>Tax</span><span>+ '+rs(c.tax)+'</span></div>'
+   +'<div class="trow"><span>Service</span><span>+ '+rs(c.service)+'</span></div>'
+   +'<div class="trow grand"><span>GRAND TOTAL</span><span>'+rs(c.total)+'</span></div>'
+   +'<div class="trow"><span>Change wapas</span><span class="pos">'+rs(c.change)+'</span></div>'
+   +(c.due>0?'<div class="trow"><span>Baqi (due)</span><span class="neg">'+rs(c.due)+'</span></div>':"");
+  return c;
+}
+function saveBill(ev,print){
+  ev.preventDefault();
+  var items=billItems.filter(function(i){return i.name.trim()&&(Number(i.qty)>0);})
+    .map(function(i){return{name:i.name.trim(),qty:Number(i.qty),rate:Number(i.rate)||0};});
+  if(!items.length){toast("Pehle kam az kam ek item likhein.");return false;}
+  var pay=document.getElementById("bPay").value;
+  var custId=document.getElementById("bCust").value||null;
+  if(pay==="Udhaar"&&!custId){toast("Udhaar bill ke liye customer select karein (ya pehle Khata mein customer add karein).");return false;}
+  var c=billCalc(items,document.getElementById("bDisc").value,document.getElementById("bTax").value,
+    document.getElementById("bSvc").value,pay==="Udhaar"?0:document.getElementById("bPaid").value);
+  var bill={id:uid(),no:state.billSeq++,date:today(),items:items,payment:pay,customerId:custId,
+    discountPct:Number(document.getElementById("bDisc").value)||0,taxPct:Number(document.getElementById("bTax").value)||0,
+    servicePct:Number(document.getElementById("bSvc").value)||0,subtotal:c.subtotal,discount:c.discount,tax:c.tax,
+    service:c.service,total:c.total,paid:c.paid,change:c.change};
+  state.bills.push(bill);
+  if(pay==="Udhaar"){
+    state.khata.push({id:uid(),date:today(),customerId:custId,detail:"Bill #"+bill.no+" ("+items.map(function(i){return i.name;}).join(", ")+")",debit:c.total,credit:0});
+  }
+  billItems=[{name:"",qty:1,rate:0}];save();
+  toast("Bill #"+bill.no+" save ho gaya — "+rs(c.total)+(pay==="Udhaar"?" (khata mein chala gaya)":""));
+  if(print)printBill(bill.id);
+  render();return false;
+}
+function printBill(id){
+  var b=state.bills.find(function(x){return x.id===id;});if(!b)return;
+  var s=state.settings;
+  document.getElementById("receipt").innerHTML='<h3>'+esc(s.shop)+'</h3><div class="c">'+esc(s.address)+'<br>'+esc(s.phone)+'</div>'
+   +'<div class="line"></div><div class="trow"><span>Bill #'+b.no+'</span><span>'+b.date+'</span></div>'
+   +(b.customerId?'<div>Customer: '+esc(custName(b.customerId))+'</div>':"")
+   +'<div class="line"></div><table><tr><th>Item</th><th>Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>'
+   +b.items.map(function(i){return '<tr><td>'+esc(i.name)+'</td><td>'+i.qty+'</td><td class="num">'+i.rate+'</td><td class="num">'+rs(i.qty*i.rate)+'</td></tr>';}).join("")
+   +'</table><div class="line"></div>'
+   +'<div class="trow"><span>Subtotal</span><span>'+rs(b.subtotal)+'</span></div>'
+   +(b.discount?'<div class="trow"><span>Discount '+b.discountPct+'%</span><span>- '+rs(b.discount)+'</span></div>':"")
+   +(b.tax?'<div class="trow"><span>Tax '+b.taxPct+'%</span><span>+ '+rs(b.tax)+'</span></div>':"")
+   +(b.service?'<div class="trow"><span>Service '+b.servicePct+'%</span><span>+ '+rs(b.service)+'</span></div>':"")
+   +'<div class="trow"><b>GRAND TOTAL</b><b>'+rs(b.total)+'</b></div>'
+   +'<div class="trow"><span>Payment</span><span>'+esc(b.payment)+'</span></div>'
+   +(b.payment!=="Udhaar"?'<div class="trow"><span>Paid</span><span>'+rs(b.paid)+'</span></div><div class="trow"><span>Change</span><span>'+rs(b.change)+'</span></div>':"")
+   +'<div class="line"></div><div class="c">Shukriya! Dobara tashreef layein.<br><small>Digital Khata by Zain Websites</small></div>';
+  window.print();
+}
+/* ===== Udhaar Khata ===== */
+var khataSearch="",selectedCust="";
+function vKhata(){
+  var list=state.customers.filter(function(c){return c.name.toLowerCase().indexOf(khataSearch.toLowerCase())>=0;});
+  var h='<div class="grid2"><div class="panel"><h2>Naya customer</h2><p class="hint">Naam aur mobile likhein — reminder WhatsApp par jayega.</p>'
+   +'<form onsubmit="return addCustomer(event)"><div class="row">'
+   +'<div><label>Naam</label><input id="cName" required placeholder="Customer ka naam"></div>'
+   +'<div><label>Mobile (WhatsApp)</label><input id="cPhone" placeholder="03xx-xxxxxxx"></div>'
+   +'<div><label>Note</label><input id="cNote" placeholder="Maslan: monthly ration"></div></div>'
+   +'<button class="btn">Customer add karein</button></form></div>'
+   +'<div class="panel"><h2>Udhaar / Wapsi entry</h2><p class="hint">Udhaar diya = balance barha. Wapsi = balance kam.</p>'
+   +'<form onsubmit="return addKhata(event)"><div class="row">'
+   +'<div><label>Customer</label><select id="kCust" required>'+state.customers.map(function(c){return '<option value="'+c.id+'"'+(c.id===selectedCust?" selected":"")+'>'+esc(c.name)+'</option>';}).join("")+'</select></div>'
+   +'<div><label>Type</label><select id="kType"><option value="debit">Udhaar diya</option><option value="credit">Wapsi mili</option></select></div>'
+   +'<div><label>Amount (Rs)</label><input id="kAmt" type="number" min="1" step="any" required></div>'
+   +'<div><label>Detail</label><input id="kDetail" placeholder="Maslan: grocery / cash wapsi"></div>'
+   +'<div><label>Date</label><input id="kDate" type="date" value="'+today()+'"></div></div>'
+   +'<button class="btn">Entry save karein</button></form></div></div>';
+  h+='<div class="panel"><h2>Customers — running balance</h2><p class="hint">Total baqi: <b>'+rs(totalOutstanding())+'</b></p>'
+   +'<div class="toolbar"><input placeholder="Customer search karein…" value="'+esc(khataSearch)+'" oninput="khataSearch=this.value;render();var el=this;setTimeout(function(){var i=document.querySelector(\'.toolbar input\');i.focus();i.setSelectionRange(i.value.length,i.value.length);},0)"></div>';
+  h+=list.length?'<table><tr><th>Customer</th><th>Mobile</th><th class="num">Baqi balance</th><th></th></tr>'
+    +list.map(function(c){var bal=customerBalance(state.khata,c.id);
+      return '<tr><td><b>'+esc(c.name)+'</b>'+(c.note?'<br><small>'+esc(c.note)+'</small>':"")+'</td><td>'+esc(c.phone||"—")+'</td>'
+      +'<td class="num '+(bal>0?"neg":bal<0?"pos":"")+'">'+rs(bal)+(bal<0?" (advance)":"")+'</td>'
+      +'<td style="white-space:nowrap"><button class="btn small ghost" onclick="selectedCust=\''+c.id+'\';render()">History</button> '
+      +(bal>0&&c.phone?'<a class="btn small" style="text-decoration:none" target="_blank" href="https://wa.me/'+waNumber(c.phone)+'?text='+encodeURIComponent(reminderText(c,bal))+'">WhatsApp reminder</a>':"")
+      +'</td></tr>';}).join("")+'</table>'
+    :'<div class="empty">Abhi koi customer nahi. Upar se pehla customer add karein.</div>';
+  h+='</div>';
+  if(selectedCust&&state.customers.find(function(c){return c.id===selectedCust;})){
+    var c=state.customers.find(function(x){return x.id===selectedCust;});
+    var entries=state.khata.filter(function(e){return e.customerId===c.id;}).slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    var run=0;
+    h+='<div class="panel"><h2>'+esc(c.name)+' — khata history</h2><p class="hint">Running balance har entry ke baad.</p>'
+     +(entries.length?'<table><tr><th>Date</th><th>Detail</th><th class="num">Udhaar</th><th class="num">Wapsi</th><th class="num">Balance</th><th></th></tr>'
+       +entries.map(function(e){run=roundRs(run+(e.debit||0)-(e.credit||0));
+         return '<tr><td>'+e.date+'</td><td>'+esc(e.detail)+'</td><td class="num">'+(e.debit?rs(e.debit):"—")+'</td><td class="num">'+(e.credit?rs(e.credit):"—")+'</td><td class="num"><b>'+rs(run)+'</b></td>'
+         +'<td><button class="btn small danger" onclick="delEntry(\'khata\',\''+e.id+'\')">✕</button></td></tr>';}).join("")+'</table>'
+       :'<div class="empty">Is customer ki abhi koi entry nahi.</div>')
+     +'</div>';
+  }
+  return h;
+}
+function reminderText(c,bal){
+  return "Assalam-o-Alaikum "+c.name.replace(/^EXAMPLE:\s*/,"")+"! "+state.settings.shop+" ki taraf se polite reminder: aap ke khata mein "+rs(bal)+" baqi hai. Jab asani ho, wapsi kar dein. Shukriya!";
+}
+function addCustomer(ev){ev.preventDefault();
+  state.customers.push({id:uid(),name:document.getElementById("cName").value.trim(),
+    phone:document.getElementById("cPhone").value.trim(),note:document.getElementById("cNote").value.trim()});
+  save();render();toast("Customer add ho gaya.");return false;}
+function addKhata(ev){ev.preventDefault();
+  var amt=Number(document.getElementById("kAmt").value)||0;
+  var type=document.getElementById("kType").value;
+  selectedCust=document.getElementById("kCust").value;
+  state.khata.push({id:uid(),date:document.getElementById("kDate").value||today(),customerId:selectedCust,
+    detail:document.getElementById("kDetail").value.trim()||(type==="debit"?"Udhaar":"Wapsi"),
+    debit:type==="debit"?amt:0,credit:type==="credit"?amt:0});
+  save();render();toast("Khata entry save ho gayi.");return false;}
+function delEntry(kind,id){
+  if(!confirm("Ye entry delete kar dein?"))return;
+  state[kind]=state[kind].filter(function(x){return x.id!==id;});save();render();toast("Entry delete ho gayi.");
+}
+/* ===== Daily Sales (manual) ===== */
+function vSales(){
+  var d=daySummary(state,today());
+  var rows=state.manualSales.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,50);
+  var h='<div class="cards">'+statCard("Aaj ki total sale",rs(d.sales),"Bills "+rs(d.billSales)+" + manual "+rs(d.manualSales),true)
+   +statCard("Cash",rs(d.cash),"Drawer mein hona chahiye (closing se pehle)")
+   +statCard("Card / Online",rs(d.card),"Bank/wallet mein")
+   +statCard("Udhaar sale",rs(d.udhaar),"Khata mein baqi")+'</div>'
+   +'<div class="panel"><h2>Manual sale entry</h2><p class="hint">Counter bill ke ilawa ki sale (maslan din bhar ki cash sale ek saath). Bill wali sale khud shamil hoti hai — dobara na likhein.</p>'
+   +'<form onsubmit="return addSale(event)"><div class="row">'
+   +'<div><label>Item / Order</label><input id="sItem" required placeholder="Maslan: Family deal"></div>'
+   +'<div><label>Qty</label><input id="sQty" type="number" min="0" step="any" value="1"></div>'
+   +'<div><label>Rate (Rs)</label><input id="sRate" type="number" min="0" step="any" required></div>'
+   +'<div><label>Payment</label><select id="sPay"><option>Cash</option><option>Card/Online</option><option>Udhaar</option></select></div>'
+   +'<div><label>Date</label><input id="sDate" type="date" value="'+today()+'"></div></div>'
+   +'<button class="btn">Sale add karein</button></form></div>'
+   +'<div class="panel"><h2>Manual sales (recent)</h2>'
+   +(rows.length?'<table><tr><th>Date</th><th>Item</th><th class="num">Qty × Rate</th><th>Payment</th><th class="num">Amount</th><th></th></tr>'
+     +rows.map(function(s){return '<tr><td>'+s.date+'</td><td>'+esc(s.item)+'</td><td class="num">'+s.qty+' × '+rs(s.rate)+'</td><td><span class="badge">'+esc(s.payment)+'</span></td><td class="num"><b>'+rs(s.amount)+'</b></td><td><button class="btn small danger" onclick="delEntry(\'manualSales\',\''+s.id+'\')">✕</button></td></tr>';}).join("")+'</table>'
+     :'<div class="empty">Abhi koi manual sale nahi.</div>')+'</div>';
+  return h;
+}
+function addSale(ev){ev.preventDefault();
+  var qty=Number(document.getElementById("sQty").value)||0,rate=Number(document.getElementById("sRate").value)||0;
+  state.manualSales.push({id:uid(),date:document.getElementById("sDate").value||today(),
+    item:document.getElementById("sItem").value.trim(),qty:qty,rate:rate,amount:roundRs(qty*rate),
+    payment:document.getElementById("sPay").value});
+  save();render();toast("Sale add ho gayi — "+rs(qty*rate));return false;}
+/* ===== Expenses ===== */
+function vExpenses(){
+  var d=daySummary(state,today());
+  var cats={};state.expenses.forEach(function(e){cats[e.category]=(cats[e.category]||0)+e.amount;});
+  var rows=state.expenses.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,50);
+  var h='<div class="cards">'+statCard("Aaj ke expenses",rs(d.expenses),"Cash expense "+rs(d.cashExpenses),true)
+   +statCard("Aaj ka net",rs(d.net),"Sale "+rs(d.sales)+" − expense "+rs(d.expenses))+'</div>'
+   +'<div class="panel"><h2>Naya kharcha</h2><p class="hint">Kharcha usi waqt likhein, warna month-end par pata nahi chalta paisa kahan gaya.</p>'
+   +'<form onsubmit="return addExpense(event)"><div class="row">'
+   +'<div><label>Kharcha</label><input id="eName" required placeholder="Maslan: Doodh 10 litre"></div>'
+   +'<div><label>Category</label><select id="eCat"><option>Raw Material</option><option>Utilities</option><option>Rent</option><option>Salary</option><option>Delivery</option><option>Packing</option><option>Repair</option><option>Other</option></select></div>'
+   +'<div><label>Amount (Rs)</label><input id="eAmt" type="number" min="1" step="any" required></div>'
+   +'<div><label>Paid by</label><select id="ePaid"><option>Cash</option><option>Online</option></select></div>'
+   +'<div><label>Date</label><input id="eDate" type="date" value="'+today()+'"></div></div>'
+   +'<button class="btn">Kharcha add karein</button></form></div>'
+   +'<div class="grid2"><div class="panel"><h2>Category totals (kul)</h2>'
+   +(Object.keys(cats).length?'<table><tr><th>Category</th><th class="num">Total</th></tr>'
+     +Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).map(function(k){return '<tr><td>'+esc(k)+'</td><td class="num">'+rs(cats[k])+'</td></tr>';}).join("")+'</table>'
+     :'<div class="empty">Abhi koi kharcha nahi.</div>')+'</div>'
+   +'<div class="panel"><h2>Recent expenses</h2>'
+   +(rows.length?'<table><tr><th>Date</th><th>Kharcha</th><th class="num">Amount</th><th></th></tr>'
+     +rows.map(function(e){return '<tr><td>'+e.date+'</td><td>'+esc(e.name)+'<br><small>'+esc(e.category)+' • '+esc(e.paidBy)+'</small></td><td class="num">'+rs(e.amount)+'</td><td><button class="btn small danger" onclick="delEntry(\'expenses\',\''+e.id+'\')">✕</button></td></tr>';}).join("")+'</table>'
+     :'<div class="empty">Abhi koi kharcha nahi.</div>')+'</div></div>';
+  return h;
+}
+function addExpense(ev){ev.preventDefault();
+  state.expenses.push({id:uid(),date:document.getElementById("eDate").value||today(),
+    name:document.getElementById("eName").value.trim(),category:document.getElementById("eCat").value,
+    amount:Number(document.getElementById("eAmt").value)||0,paidBy:document.getElementById("ePaid").value});
+  save();render();toast("Kharcha add ho gaya.");return false;}
+/* ===== Stock ===== */
+function vStock(){
+  var totalVal=roundRs(state.stock.reduce(function(s,i){return s+stockValue(i);},0));
+  var low=state.stock.filter(isLowStock).length;
+  var h='<div class="cards">'+statCard("Stock value (kul)",rs(totalVal),state.stock.length+" items",true)
+   +statCard("Low stock",low,low?"Neeche red badge wale items order karein":"Sab theek hai")+'</div>'
+   +'<div class="panel"><h2>Stock item add / update</h2><p class="hint">Closing = Opening + Purchase − Sold − Damaged. Reorder level par ya neeche = LOW alert.</p>'
+   +'<form onsubmit="return addStock(event)"><div class="row">'
+   +'<div><label>Item</label><input id="stItem" required placeholder="Maslan: Cold Drink 345ml"></div>'
+   +'<div><label>Unit</label><input id="stUnit" placeholder="pcs / kg / litre"></div>'
+   +'<div><label>Opening</label><input id="stOpen" type="number" step="any" value="0"></div>'
+   +'<div><label>Purchase</label><input id="stPur" type="number" step="any" value="0"></div>'
+   +'<div><label>Sold</label><input id="stSold" type="number" step="any" value="0"></div>'
+   +'<div><label>Damaged</label><input id="stDmg" type="number" step="any" value="0"></div>'
+   +'<div><label>Reorder level</label><input id="stRe" type="number" step="any" value="5"></div>'
+   +'<div><label>Cost / unit (Rs)</label><input id="stCost" type="number" step="any" value="0"></div></div>'
+   +'<button class="btn">Stock save karein</button></form></div>'
+   +'<div class="panel"><h2>Stock list</h2>'
+   +(state.stock.length?'<div style="overflow-x:auto"><table><tr><th>Item</th><th class="num">Opening</th><th class="num">Purchase</th><th class="num">Sold</th><th class="num">Damaged</th><th class="num">Closing</th><th class="num">Value</th><th>Status</th><th></th></tr>'
+     +state.stock.map(function(i){var lowI=isLowStock(i);
+       return '<tr><td><b>'+esc(i.item)+'</b>'+(i.unit?' <small>('+esc(i.unit)+')</small>':"")+'</td><td class="num">'+i.opening+'</td><td class="num">'+i.purchase+'</td><td class="num">'+i.sold+'</td><td class="num">'+i.damaged+'</td><td class="num"><b>'+stockClosing(i)+'</b></td><td class="num">'+rs(stockValue(i))+'</td><td>'+(lowI?'<span class="badge red">LOW — order karein</span>':'<span class="badge green">OK</span>')+'</td><td><button class="btn small danger" onclick="delEntry(\'stock\',\''+i.id+'\')">✕</button></td></tr>';}).join("")+'</table></div>'
+     :'<div class="empty">Abhi koi stock item nahi.</div>')+'</div>';
+  return h;
+}
+function addStock(ev){ev.preventDefault();
+  function n(id){return Number(document.getElementById(id).value)||0;}
+  state.stock.push({id:uid(),item:document.getElementById("stItem").value.trim(),unit:document.getElementById("stUnit").value.trim(),
+    opening:n("stOpen"),purchase:n("stPur"),sold:n("stSold"),damaged:n("stDmg"),reorder:n("stRe"),cost:n("stCost")});
+  save();render();toast("Stock save ho gaya.");return false;}
+/* ===== WhatsApp Orders ===== */
+var CHECKS=["Order confirm kiya","Payment confirm","Packing ho gayi","Rider ko diya","Customer ko bata diya"];
+function orderMsg(o,kind){
+  var shop=state.settings.shop;
+  if(kind==="confirm")return "Assalam-o-Alaikum "+o.name.replace(/^EXAMPLE:\s*/,"")+"! "+shop+" se aap ka order confirm ho gaya hai: "+o.detail+" — Total "+rs(o.amount)+". Shukriya!";
+  if(kind==="dispatch")return "Assalam-o-Alaikum! Aap ka order ("+o.detail+") dispatch ho gaya hai, jald pohanch jayega. Total "+rs(o.amount)+" — "+shop;
+  return "Assalam-o-Alaikum! Maazrat, aap ke order ("+o.detail+") mein thodi dair ho rahi hai. Hum jald update dein ge. — "+shop;
+}
+function vWhatsApp(){
+  var h='<div class="panel"><h2>Naya WhatsApp order</h2><p class="hint">Order likhein, checklist tick karein, ready message ek click par WhatsApp khol dega.</p>'
+   +'<form onsubmit="return addOrder(event)"><div class="row">'
+   +'<div><label>Customer naam</label><input id="oName" required placeholder="Naam"></div>'
+   +'<div><label>Mobile (WhatsApp)</label><input id="oPhone" placeholder="03xx-xxxxxxx"></div>'
+   +'<div><label>Order detail</label><input id="oDetail" required placeholder="Maslan: 2x Burger, 1x Drink"></div>'
+   +'<div><label>Amount (Rs)</label><input id="oAmt" type="number" min="0" step="any" value="0"></div></div>'
+   +'<button class="btn">Order add karein</button></form></div>';
+  var orders=state.orders.slice().reverse();
+  h+=orders.length?orders.map(function(o){
+    return '<div class="panel"><h2>'+esc(o.name)+' <span class="badge '+(o.status==="Delivered"?"green":o.status==="Cancelled"?"red":"")+'">'+esc(o.status)+'</span></h2>'
+     +'<p class="hint">'+o.date+' • '+esc(o.detail)+' • <b>'+rs(o.amount)+'</b>'+(o.phone?' • '+esc(o.phone):"")+'</p>'
+     +'<div class="checks">'+CHECKS.map(function(c,i){
+        return '<label><input type="checkbox" '+(o.checks&&o.checks[i]?"checked":"")+' onchange="toggleCheck(\''+o.id+'\','+i+',this.checked)"> '+c+'</label>';}).join("")+'</div>'
+     +'<div class="msgbox">'+esc(orderMsg(o,"confirm"))+'</div>'
+     +'<p style="display:flex;gap:8px;flex-wrap:wrap">'
+     +(o.phone?'<a class="btn small" style="text-decoration:none" target="_blank" href="https://wa.me/'+waNumber(o.phone)+'?text='+encodeURIComponent(orderMsg(o,"confirm"))+'">Confirm message</a>'
+       +'<a class="btn small ghost" style="text-decoration:none" target="_blank" href="https://wa.me/'+waNumber(o.phone)+'?text='+encodeURIComponent(orderMsg(o,"dispatch"))+'">Dispatch message</a>'
+       +'<a class="btn small ghost" style="text-decoration:none" target="_blank" href="https://wa.me/'+waNumber(o.phone)+'?text='+encodeURIComponent(orderMsg(o,"delay"))+'">Delay message</a>':"")
+     +'<select style="width:auto;padding:7px" onchange="setOrderStatus(\''+o.id+'\',this.value)">'
+     +["New","Preparing","Dispatched","Delivered","Cancelled"].map(function(s){return '<option'+(o.status===s?" selected":"")+'>'+s+'</option>';}).join("")+'</select>'
+     +'<button class="btn small danger" onclick="delEntry(\'orders\',\''+o.id+'\')">✕</button></p></div>';
+  }).join(""):'<div class="panel"><div class="empty">Abhi koi WhatsApp order nahi.</div></div>';
+  return h;
+}
+function addOrder(ev){ev.preventDefault();
+  state.orders.push({id:uid(),date:today(),name:document.getElementById("oName").value.trim(),
+    phone:document.getElementById("oPhone").value.trim(),detail:document.getElementById("oDetail").value.trim(),
+    amount:Number(document.getElementById("oAmt").value)||0,status:"New",checks:{}});
+  save();render();toast("Order add ho gaya.");return false;}
+function toggleCheck(id,i,val){var o=state.orders.find(function(x){return x.id===id;});if(!o)return;
+  o.checks=o.checks||{};o.checks[i]=val;save();}
+function setOrderStatus(id,s){var o=state.orders.find(function(x){return x.id===id;});if(!o)return;
+  o.status=s;save();render();toast("Order status: "+s);}
+/* ===== Closing & Reports ===== */
+function lastDays(n){var out=[];for(var i=n-1;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);
+  out.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));}return out;}
+function vReports(){
+  var d=daySummary(state,today());
+  var done=state.closings.find(function(c){return c.date===today();});
+  var h='<div class="panel"><h2>Daily Closing — aaj ('+today()+')</h2>'
+   +'<p class="hint">Drawer ka cash ginein aur expected cash se milayein. Farq ho to note likhein (maslan: change / chhota kharcha).</p>'
+   +'<div class="cards">'+statCard("Total sale",rs(d.sales),"Cash "+rs(d.cash)+" • Card "+rs(d.card)+" • Udhaar "+rs(d.udhaar),true)
+   +statCard("Expenses",rs(d.expenses),"Net "+rs(d.net))
+   +statCard("Khata: diya / wapsi",rs(d.khataGiven),"Wapsi mili "+rs(d.khataReceived))
+   +statCard("Expected cash",rs(d.expectedCash),"Cash sale + wapsi − cash expense")+'</div>'
+   +(done?'<p><span class="badge green">Aaj ki closing ho chuki hai</span> Counted '+rs(done.counted)+' • Expected '+rs(done.expected)+' • Farq <b>'+rs(done.diff)+'</b>'+(done.note?' • '+esc(done.note):"")+'</p>'
+     :'<form onsubmit="return doClosing(event)"><div class="row">'
+      +'<div><label>Cash gina (Rs)</label><input id="clCounted" type="number" min="0" step="any" required></div>'
+      +'<div><label>Note (farq ho to)</label><input id="clNote" placeholder="Maslan: Rs 200 change mein gaya"></div></div>'
+      +'<button class="btn">Closing save karein</button></form>')
+   +'</div>';
+  [7,30].forEach(function(n){
+    var days=lastDays(n).map(function(dt){return daySummary(state,dt);});
+    var tot=function(k){return roundRs(days.reduce(function(s,x){return s+x[k];},0));};
+    h+='<div class="panel"><h2>Last '+n+' days report</h2><p class="hint">Sale <b>'+rs(tot("sales"))+'</b> • Expenses <b>'+rs(tot("expenses"))+'</b> • Net <b>'+rs(tot("net"))+'</b> • Bills <b>'+tot("billCount")+'</b></p>'
+     +'<div style="overflow-x:auto"><table><tr><th>Date</th><th class="num">Sale</th><th class="num">Cash</th><th class="num">Card</th><th class="num">Udhaar</th><th class="num">Expenses</th><th class="num">Net</th></tr>'
+     +days.slice().reverse().map(function(x){return '<tr><td>'+x.date+'</td><td class="num">'+rs(x.sales)+'</td><td class="num">'+rs(x.cash)+'</td><td class="num">'+rs(x.card)+'</td><td class="num">'+rs(x.udhaar)+'</td><td class="num">'+rs(x.expenses)+'</td><td class="num '+(x.net>=0?"pos":"neg")+'">'+rs(x.net)+'</td></tr>';}).join("")
+     +'</table></div></div>';
+  });
+  if(state.closings.length){
+    h+='<div class="panel"><h2>Closing history</h2><table><tr><th>Date</th><th class="num">Expected</th><th class="num">Counted</th><th class="num">Farq</th><th>Note</th></tr>'
+     +state.closings.slice().reverse().map(function(c){return '<tr><td>'+c.date+'</td><td class="num">'+rs(c.expected)+'</td><td class="num">'+rs(c.counted)+'</td><td class="num '+(c.diff===0?"pos":"neg")+'">'+rs(c.diff)+'</td><td>'+esc(c.note||"")+'</td></tr>';}).join("")
+     +'</table></div>';
+  }
+  return h;
+}
+function doClosing(ev){ev.preventDefault();
+  var d=daySummary(state,today());
+  var counted=Number(document.getElementById("clCounted").value)||0;
+  state.closings.push({id:uid(),date:today(),expected:d.expectedCash,counted:counted,
+    diff:roundRs(counted-d.expectedCash),note:document.getElementById("clNote").value.trim()});
+  save();render();toast("Closing save ho gayi. Farq: "+rs(counted-d.expectedCash));return false;}
+/* ===== Settings & Backup ===== */
+function vSettings(){
+  var s=state.settings;
+  return '<div class="grid2"><div class="panel"><h2>Shop settings</h2><p class="hint">Ye naam bill par print hota hai.</p>'
+   +'<form onsubmit="return saveSettings(event)"><div class="row">'
+   +'<div><label>Shop ka naam</label><input id="setShop" value="'+esc(s.shop)+'"></div>'
+   +'<div><label>Phone / WhatsApp</label><input id="setPhone" value="'+esc(s.phone)+'"></div>'
+   +'<div><label>Address</label><input id="setAddr" value="'+esc(s.address)+'"></div>'
+   +'<div><label>Default Tax %</label><input id="setTax" type="number" step="any" value="'+s.taxPct+'"></div>'
+   +'<div><label>Default Service %</label><input id="setSvc" type="number" step="any" value="'+s.servicePct+'"></div></div>'
+   +'<button class="btn">Settings save karein</button></form></div>'
+   +'<div class="panel"><h2>Backup &amp; Export</h2><p class="hint">Data isi browser mein hai. Haftay mein ek dafa backup file download kar ke safe jagah rakhein. Naye phone/computer par wahi file import karein.</p>'
+   +'<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="exportJSON()">Backup download (JSON)</button>'
+   +'<button class="btn ghost" onclick="exportCSV()">Khata + Sales CSV</button></p>'
+   +'<p style="margin-top:16px"><label>Backup import karein</label><input type="file" accept=".json" onchange="importJSON(this)"></p>'
+   +(state.demo?'<p style="margin-top:16px"><button class="btn ghost" onclick="clearDemo()">Demo data saaf karein</button></p>':"")
+   +'</div></div>'
+   +'<div class="panel"><h2>Is system ke baare mein</h2><p class="hint" style="font-size:14px;line-height:1.7">Digital Khata by <b>Zain Websites</b> — udhaar khata (running balance), counter billing (discount/tax/change + 80mm print bill), daily sales, expenses, stock with low-stock alert, WhatsApp order checklist + ready messages, daily closing aur 7/30-day reports. Premium website package mein ye system included hai. Ye roz ke hisaab ka system hai, professional accounting/tax advice nahi.</p></div>';
+}
+function saveSettings(ev){ev.preventDefault();
+  state.settings={shop:document.getElementById("setShop").value.trim()||"Digital Khata",
+    phone:document.getElementById("setPhone").value.trim(),address:document.getElementById("setAddr").value.trim(),
+    taxPct:Number(document.getElementById("setTax").value)||0,servicePct:Number(document.getElementById("setSvc").value)||0};
+  save();render();toast("Settings save ho gayin.");return false;}
+function download(name,text,type){var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function exportJSON(){download("digital-khata-backup-"+today()+".json",JSON.stringify(state,null,2),"application/json");toast("Backup download ho gaya.");}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+function exportCSV(){
+  var lines=["Udhaar Khata","Date,Customer,Detail,Udhaar Diya,Wapsi"];
+  state.khata.forEach(function(e){lines.push([e.date,custName(e.customerId),e.detail,e.debit,e.credit].map(csvCell).join(","));});
+  lines.push("","Bills","Date,Bill #,Payment,Customer,Subtotal,Discount,Tax,Service,Total");
+  state.bills.forEach(function(b){lines.push([b.date,b.no,b.payment,b.customerId?custName(b.customerId):"",b.subtotal,b.discount,b.tax,b.service,b.total].map(csvCell).join(","));});
+  lines.push("","Manual Sales","Date,Item,Qty,Rate,Amount,Payment");
+  state.manualSales.forEach(function(s){lines.push([s.date,s.item,s.qty,s.rate,s.amount,s.payment].map(csvCell).join(","));});
+  lines.push("","Expenses","Date,Kharcha,Category,Amount,Paid By");
+  state.expenses.forEach(function(e){lines.push([e.date,e.name,e.category,e.amount,e.paidBy].map(csvCell).join(","));});
+  download("digital-khata-export-"+today()+".csv","﻿"+lines.join("\n"),"text/csv");toast("CSV download ho gaya.");
+}
+function importJSON(input){
+  var f=input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var data=JSON.parse(r.result);
+    if(!data.settings||!Array.isArray(data.customers))throw new Error("bad");
+    if(!confirm("Backup import karne se mojooda data replace ho jayega. Theek hai?"))return;
+    state=data;save();render();toast("Backup import ho gaya.");
+  }catch(e){toast("Ye sahi Digital Khata backup file nahi hai.");}};
+  r.readAsText(f);
+}
+var VIEWS={dashboard:vDashboard,billing:vBilling,khata:vKhata,sales:vSales,expenses:vExpenses,stock:vStock,whatsapp:vWhatsApp,reports:vReports,settings:vSettings};
+var AFTER={billing:function(){billTotals();}};
+render();
+</script>
+</body>
+</html>
